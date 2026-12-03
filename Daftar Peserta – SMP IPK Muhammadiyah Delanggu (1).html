@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daftar Peserta – SMP IPK Muhammadiyah Delanggu</title>
+<style>
+:root{--brand:#0e58a6;--brand-d:#0a437f;--bg:#f2f6fb;--surface:#fff;--text:#14233a;--muted:#5d6f88;--line:#dbe4f0;--hover:#eaf2fb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#4b97e0;--brand-d:#0e58a6;--bg:#0d1520;--surface:#152233;--text:#e6eef9;--muted:#93a6c0;--line:#27374d;--hover:#1b2d44;color-scheme:dark}}
+:root[data-theme="dark"]{--brand:#4b97e0;--brand-d:#0e58a6;--bg:#0d1520;--surface:#152233;--text:#e6eef9;--muted:#93a6c0;--line:#27374d;--hover:#1b2d44;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{background:linear-gradient(135deg,#0e58a6,#0a437f);color:#fff;padding:22px 16px 26px}
+.wrap{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:-18px 0 14px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:1rem;box-shadow:0 4px 14px rgba(14,88,166,.15)}
+.search input:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:600}
+.primary{background:var(--brand-d);color:#fff}.primary:hover{filter:brightness(1.12)}
+.ghost{background:var(--hover);color:var(--brand)}.ghost:hover{outline:1px solid var(--brand)}
+.bar .primary{padding:0 18px;box-shadow:0 4px 14px rgba(14,88,166,.15)}
+.meta{color:var(--muted);font-size:.88rem;margin:0 2px 8px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{background:var(--brand-d);color:#fff;text-align:left;padding:11px 12px;font-size:.82rem;letter-spacing:.04em;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);font-size:.93rem}
+tr:hover td{background:var(--hover)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{background:var(--hover);color:var(--brand);padding:2px 9px;border-radius:99px;font-weight:700;letter-spacing:.08em}
+td:last-child{white-space:nowrap;text-align:right}
+td a{color:var(--brand);font-weight:600;text-decoration:none;margin-left:6px;font-size:.88rem}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tg{background:rgba(255,255,255,.16);color:#fff;white-space:nowrap;padding:8px 12px;font-size:.88rem}
+.tg:hover{background:rgba(255,255,255,.28)}
+@media(max-width:640px){
+header{padding:18px 14px 24px}header h1{font-size:1.15rem}
+.bar .primary{width:100%;padding:12px}
+.box{background:none;border:0;overflow:visible}
+table,tbody{display:block;min-width:0}
+thead{display:none}
+tr{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+tr:hover td{background:none}
+td{border:0;padding:3px 0;display:flex;gap:8px;align-items:center}
+td::before{content:attr(data-label);color:var(--muted);font-size:.72rem;font-weight:600;min-width:88px}
+td:nth-child(1){display:none}
+td:nth-child(4){order:-1;font-size:1.02rem;margin-bottom:4px}
+td:nth-child(4)::before,td:nth-child(5)::before{display:none}
+td:nth-child(5){order:5;justify-content:flex-start;margin-top:8px}
+td:nth-child(5) a{margin-left:4px}
+}
+</style></head><body>
+<header><div class="wrap top"><div><h1>Daftar Peserta</h1><p>SMP IPK Muhammadiyah Delanggu</p></div><button class="tg" id="theme" type="button">🌙 Gelap</button></div></header>
+<main class="wrap" style="padding:0 12px">
+<div class="bar">
+ <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+ <input id="q" type="search" placeholder="Cari nama, no. peserta, atau sandi…" autocomplete="off"></label>
+ <button class="primary" id="all">Unduh PDF Semua Kartu</button>
+</div>
+<p class="meta" id="meta"></p>
+<div class="box"><table><thead><tr><th>NO</th><th>NO PESERTA</th><th>SANDI</th><th>NAMA PESERTA</th><th style="text-align:right">KARTU</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Peserta tidak ditemukan.</div></div>
+</main>
+<footer>Kartu PDF dibuat langsung di browser</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const DATA=[{"no": 1, "nopes": "85856145197", "sandi": "RQEVXH", "nama": "ABIMANYU MUKTI NARENDRA", "link": "https://kartupeserta.mediascanter.co.id/31a9f69d3de047b8ae8b36459d58c9d2"}, {"no": 2, "nopes": "81626655191", "sandi": "G69VQU", "nama": "ADELIA FUKAIYANA", "link": "https://kartupeserta.mediascanter.co.id/34c274ad8ba234e97a96c0fe92f193e4"}, {"no": 3, "nopes": "81118521452", "sandi": "4FYJCX", "nama": "ADINDA KHANIA RAMADHANI", "link": "https://kartupeserta.mediascanter.co.id/9eb1919f4d41d2aeeea3bfa2a78b1fab"}, {"no": 4, "nopes": "81258133483", "sandi": "PGRY2Y", "nama": "ADNAN RIZKY RAHARJA", "link": "https://kartupeserta.mediascanter.co.id/6bed2a3d254d8ece71c6ca0638641bf8"}, {"no": 5, "nopes": "81174209591", "sandi": "2PJ6HA", "nama": "ALIFAH PUTRI ATMAWATI", "link": "https://kartupeserta.mediascanter.co.id/e1e9f9fb5e0cc58015bd7cb6837e5cb8"}, {"no": 6, "nopes": "81733340701", "sandi": "WXE23Z", "nama": "ALISHA HASNA KHAIRANI", "link": "https://kartupeserta.mediascanter.co.id/e1157ac6cb396005a5e1251aa2e2068e"}, {"no": 7, "nopes": "81714154882", "sandi": "UFJYHF", "nama": "ALKHOLIFI ZIKRI HADI", "link": "https://kartupeserta.mediascanter.co.id/97a1883108b70374f2b2730b5ccbaece"}, {"no": 8, "nopes": "81535148814", "sandi": "Y3Q7UZ", "nama": "ALTAF ZHAFIF AREZKI NUGROHO", "link": "https://kartupeserta.mediascanter.co.id/07155d7d4d8f391ec5f4719a9b152263"}, {"no": 9, "nopes": "81676074561", "sandi": "VRDMFG", "nama": "AMMAR GADING", "link": "https://kartupeserta.mediascanter.co.id/1bbd5b7306eea52d3e85f1412387534e"}, {"no": 10, "nopes": "81373164709", "sandi": "UC39ZR", "nama": "AQILA NAIMATUL ZAHIDA", "link": "https://kartupeserta.mediascanter.co.id/a7c4c180ceb99846fa26660b06db37b4"}, {"no": 11, "nopes": "81110461125", "sandi": "E9CJC2", "nama": "AQILAH DINDA PRAMESTI", "link": "https://kartupeserta.mediascanter.co.id/46ef210e9385086403f5acb6cddcb46e"}, {"no": 12, "nopes": "81810088677", "sandi": "4PXAXE", "nama": "ARKAN FAQIHA FARRAS", "link": "https://kartupeserta.mediascanter.co.id/44dfc551b28494a5533ad3b383a5dd8e"}, {"no": 13, "nopes": "85729293065", "sandi": "NV9QYL", "nama": "ATHA RAFII", "link": "https://kartupeserta.mediascanter.co.id/063bf320cfc90ad03f834d9f6f408c69"}, {"no": 14, "nopes": "87983724918", "sandi": "ZZGPP6", "nama": "AZIZAH SHAFA AZZAHRA", "link": "https://kartupeserta.mediascanter.co.id/c69a37d30799ed93e2994a8cefe13e23"}, {"no": 15, "nopes": "85664578720", "sandi": "6MN94E", "nama": "AZKA FATHUR IZZUDDIN", "link": "https://kartupeserta.mediascanter.co.id/9210acc4c1a32e7ecbca5087be1c360d"}, {"no": 16, "nopes": "85850551324", "sandi": "FZMJYM", "nama": "BILAL FAYYADH TSANI TANJUNG", "link": "https://kartupeserta.mediascanter.co.id/8bc378bd354f6e77d4fb7bc7cea6c8aa"}, {"no": 17, "nopes": "85843782220", "sandi": "ZA4JGQ", "nama": "DAFFA KHOIRUL HAQI", "link": "https://kartupeserta.mediascanter.co.id/5aafc5d0e655b88ed8636cb4e5db748d"}, {"no": 18, "nopes": "85773881745", "sandi": "7GR3GG", "nama": "EXCEL SEANTIAGO TRIYADI", "link": "https://kartupeserta.mediascanter.co.id/5b49807bdc91574a9f27dc250249ad10"}, {"no": 19, "nopes": "85454707220", "sandi": "ZRTCPP", "nama": "FAHRI ABBAS NUR RAMDAN", "link": "https://kartupeserta.mediascanter.co.id/b19f0cda2d32ad97b8fd9c78fc70d77e"}, {"no": 20, "nopes": "85665028247", "sandi": "7GU67Y", "nama": "FAIZ ZAKARIA AHMAD", "link": "https://kartupeserta.mediascanter.co.id/68ccdf1c787deefc9275314fe373d582"}, {"no": 21, "nopes": "85857814822", "sandi": "M43ZP7", "nama": "FATHAN NAWAF AN NAQI", "link": "https://kartupeserta.mediascanter.co.id/d340c0ba4a782398ae9bc0f81f8017db"}, {"no": 22, "nopes": "85330142219", "sandi": "HLYQDM", "nama": "FITRIA PUTRI REVINA", "link": "https://kartupeserta.mediascanter.co.id/64531ee606d5953530cbb3efa9e809e0"}, {"no": 23, "nopes": "85145529478", "sandi": "ZQPEM2", "nama": "GEMILANG BILAL PUTRA DIGAHARI", "link": "https://kartupeserta.mediascanter.co.id/865346a1ca6bb0d67fbefcf45db08153"}, {"no": 24, "nopes": "87311758875", "sandi": "REJ7GV", "nama": "HAMNAH AINA NAZURAH", "link": "https://kartupeserta.mediascanter.co.id/6c3ccd567964c24f138cdc6e1e204535"}, {"no": 25, "nopes": "87991260593", "sandi": "KP3P9T", "nama": "HANAN TZABITUL AZMI", "link": "https://kartupeserta.mediascanter.co.id/6963ae94e27bb533320509fc533d4a95"}, {"no": 26, "nopes": "87750410212", "sandi": "9X99KW", "nama": "HASNA KHAIRINA", "link": "https://kartupeserta.mediascanter.co.id/cda645ed7c60fa72c2169162bc126c32"}, {"no": 27, "nopes": "89206831912", "sandi": "QTY3PR", "nama": "IBNU HAFIDHZ AN NAWAWI", "link": "https://kartupeserta.mediascanter.co.id/2674440f382439c68b223da6c32ab32c"}, {"no": 28, "nopes": "87396285276", "sandi": "RDMZ42", "nama": "IZZAN ADDIEN ULUL ALBAB", "link": "https://kartupeserta.mediascanter.co.id/06e1906f15ae3afb5a6a5e52270a58f8"}, {"no": 29, "nopes": "87867903574", "sandi": "6JZ9EN", "nama": "KANZELIO KINANT EKA PUTRA", "link": "https://kartupeserta.mediascanter.co.id/3c689c264ab87bd640dbb2dafeb3c3ea"}, {"no": 30, "nopes": "87339510397", "sandi": "VCTZDT", "nama": "LUNA AIESHA HIKARI", "link": "https://kartupeserta.mediascanter.co.id/329daf9c8ab601c9cefe255125cdce47"}, {"no": 31, "nopes": "87674648499", "sandi": "QGTANT", "nama": "MUHAMMAD BAYU SAPUTRA", "link": "https://kartupeserta.mediascanter.co.id/bce899e851f1352da85b6b6bb049e7f1"}, {"no": 32, "nopes": "89126561968", "sandi": "UDGPJC", "nama": "MUHAMMAD JEMMY SUNY", "link": "https://kartupeserta.mediascanter.co.id/95846e07b3e711b518ba81ce0b68596e"}, {"no": 33, "nopes": "89640834047", "sandi": "EDH4QY", "nama": "MUHAMMAD NAJA MARUF", "link": "https://kartupeserta.mediascanter.co.id/66c74d6d39036a6db71a497d0d40a080"}, {"no": 34, "nopes": "89214366378", "sandi": "H7YVPR", "nama": "MUHAMMAD SYAKIIB SURYANATA", "link": "https://kartupeserta.mediascanter.co.id/7399f36929ae4282be2a9c011be51344"}, {"no": 35, "nopes": "89577210554", "sandi": "37HQLY", "nama": "MUHAMMAD WILDAN AL FIKRI", "link": "https://kartupeserta.mediascanter.co.id/39aeaa50b6a78af145d9d5adbd25ade5"}, {"no": 36, "nopes": "89400897954", "sandi": "N9APQZ", "nama": "NADIVA BERLITADA", "link": "https://kartupeserta.mediascanter.co.id/cb6d6ca85efbdf9e85e66958fd2fc13a"}, {"no": 37, "nopes": "89861935522", "sandi": "MQXL2H", "nama": "NAFISA FAUZIA SIHMAN WIDY", "link": "https://kartupeserta.mediascanter.co.id/e5a2a35a5d37b286468f885188e9c470"}, {"no": 38, "nopes": "89642766359", "sandi": "3FX9ZT", "nama": "NALASYIFA KINAN GHANI YAHYA", "link": "https://kartupeserta.mediascanter.co.id/c5a08747589c9fbc12fac136aaf6a0d5"}, {"no": 39, "nopes": "89326432139", "sandi": "HV3HUX", "nama": "NASYWA AULIA HAFIZA", "link": "https://kartupeserta.mediascanter.co.id/42198ef19f8debe86d80cc8904caba5d"}, {"no": 40, "nopes": "87864441598", "sandi": "YJC6NA", "nama": "NIZAR RUSYDAN MUWAFFAQ", "link": "https://kartupeserta.mediascanter.co.id/8794f6f3a57273c3b5d002f6a100d516"}, {"no": 41, "nopes": "85691400954", "sandi": "E33PLT", "nama": "RAYVA KAYLA ATTA VALENTINA", "link": "https://kartupeserta.mediascanter.co.id/4d12477bc47d882a5de19f977b44c12c"}, {"no": 42, "nopes": "87346126880", "sandi": "NXLUZQ", "nama": "READY HAQQ", "link": "https://kartupeserta.mediascanter.co.id/1ebdd9a26bce4ed6d6618ab265bbfe9a"}, {"no": 43, "nopes": "87917233444", "sandi": "96WVXK", "nama": "RENDY HAQQ", "link": "https://kartupeserta.mediascanter.co.id/a4e2ed7ef71154e15b2909bade58f4f7"}, {"no": 44, "nopes": "87737970617", "sandi": "JVZE24", "nama": "RIMA KUSUMAWATI", "link": "https://kartupeserta.mediascanter.co.id/b77bcf97d58cf9df2d94cce253c1f71e"}, {"no": 45, "nopes": "87250898165", "sandi": "TAFCZD", "nama": "SALMAN AL FARISI WIJAYA", "link": "https://kartupeserta.mediascanter.co.id/15c35fae76ffc9b363f05ebb59864b7c"}, {"no": 46, "nopes": "87634321437", "sandi": "QM7X7R", "nama": "SENANDUNG GADIS JELITA", "link": "https://kartupeserta.mediascanter.co.id/4cc3c23d0949cf79b80f00b3c6de5d0b"}, {"no": 47, "nopes": "87212442661", "sandi": "FMPC6J", "nama": "TIFANY ASYIFA PUTRI AMRULLOH", "link": "https://kartupeserta.mediascanter.co.id/64410f456cf2a18e5cfdc8a1945c9959"}, {"no": 48, "nopes": "87591017651", "sandi": "KVLZH4", "nama": "ZAKIYYAH PUTRI NUR ALAMSYAH", "link": "https://kartupeserta.mediascanter.co.id/0fa4dbdd44833ff8eafdf9e08db1b725"}, {"no": 49, "nopes": "87389489608", "sandi": "63FMQT", "nama": "ZHACKY FAZA AQILA", "link": "https://kartupeserta.mediascanter.co.id/81e77ef461500c2a3005a215ec692164"}, {"no": 50, "nopes": "87253685063", "sandi": "AF22PY", "nama": "ZIDAN ALDIO ALEANDRO", "link": "https://kartupeserta.mediascanter.co.id/2f46653eb58a08b19ab95096514bc38c"}];
+const SCHOOL="SMP IPK Muhammadiyah Delanggu";
+const $=id=>document.getElementById(id);
+let view=DATA;
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":mq.matches;
+function paint(){$("theme").textContent=isDark()?"☀️ Terang":"🌙 Gelap";$("theme").setAttribute("aria-label",isDark()?"Ganti ke mode terang":"Ganti ke mode gelap")}
+try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch(e){}
+$("theme").onclick=()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}paint()};
+if(mq.addEventListener)mq.addEventListener("change",paint);
+paint();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  $("rows").innerHTML=view.map(p=>`<tr><td>${p.no}</td><td class="mono" data-label="NO PESERTA">${esc(p.nopes)}</td><td data-label="SANDI"><span class="pill mono">${esc(p.sandi)}</span></td><td><b>${esc(p.nama)}</b></td><td><button class="ghost" data-no="${p.no}">PDF</button>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Buka</a>`:""}</td></tr>`).join("");
+  $("empty").hidden=view.length>0;
+  $("meta").textContent=view.length===DATA.length?`${DATA.length} peserta`:`${view.length} dari ${DATA.length} peserta`;
+  $("all").textContent=view.length===DATA.length?"Unduh PDF Semua Kartu":`Unduh PDF ${view.length} Kartu`;
+  $("all").disabled=!view.length;
+}
+$("q").addEventListener("input",e=>{const s=e.target.value.trim().toLowerCase();view=s?DATA.filter(p=>(p.nama+" "+p.nopes+" "+p.sandi).toLowerCase().includes(s)):DATA;render()});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("button[data-no]");if(!b)return;const p=DATA.find(x=>x.no==b.dataset.no);single(p)});
+$("all").addEventListener("click",()=>sheet(view));
+
+const W=92,H=54,BLUE=[14,88,166],DARK=[10,67,127],LIGHT=[234,242,251];
+function card(doc,x,y,p){
+  doc.setFillColor(255,255,255);doc.setDrawColor(...BLUE);doc.setLineWidth(.5);doc.roundedRect(x,y,W,H,3,3,"FD");
+  doc.setFillColor(...BLUE);doc.roundedRect(x,y,W,14,3,3,"F");doc.rect(x,y+8,W,6,"F");
+  doc.setFillColor(...DARK);doc.rect(x,y+13,W,1,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("KARTU PESERTA",x+5,y+6.5);
+  doc.setFont("helvetica","normal");doc.setFontSize(7);doc.text(SCHOOL.toUpperCase(),x+5,y+11);
+  doc.setFontSize(6.5);doc.text("No. "+p.no,x+W-4,y+6.5,{align:"right"});
+  const lab=(t,yy)=>{doc.setTextColor(93,111,136);doc.setFont("helvetica","normal");doc.setFontSize(6);doc.text(t,x+5,yy)};
+  lab("NAMA PESERTA",y+20);
+  doc.setTextColor(20,35,58);doc.setFont("helvetica","bold");doc.setFontSize(9.5);
+  const nm=doc.splitTextToSize(p.nama,80).slice(0,2);doc.text(nm,x+5,y+24.5,{lineHeightFactor:1.1});
+  lab("NO. PESERTA",y+34);
+  doc.setTextColor(20,35,58);doc.setFont("courier","bold");doc.setFontSize(11);doc.text(p.nopes,x+5,y+39.5);
+  doc.setTextColor(93,111,136);doc.setFont("helvetica","normal");doc.setFontSize(6);doc.text("SANDI",x+W-34,y+34);
+  doc.setFillColor(...LIGHT);doc.roundedRect(x+W-34,y+35.5,29,6,1.2,1.2,"F");
+  doc.setTextColor(...BLUE);doc.setFont("courier","bold");doc.setFontSize(11);doc.text(p.sandi,x+W-19.5,y+40,{align:"center"});
+  doc.setDrawColor(219,228,240);doc.setLineWidth(.2);doc.line(x+5,y+45.5,x+W-5,y+45.5);
+  doc.setTextColor(93,111,136);doc.setFont("helvetica","normal");doc.setFontSize(6);doc.text("Simpan kartu ini dan bawa saat pelaksanaan ujian.",x+W/2,y+50,{align:"center"});
+}
+const mk=o=>new jspdf.jsPDF(o);
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function single(p){const d=mk({unit:"mm",format:[W+6,H+6],orientation:"landscape"});card(d,3,3,p);d.save("kartu-"+slug(p.nama)+".pdf")}
+function sheet(list){
+  if(!list.length)return;
+  const d=mk({unit:"mm",format:"a4"});const mx=(210-2*W-6)/2,per=8;
+  list.forEach((p,i)=>{const k=i%per;if(i&&k===0)d.addPage();
+    const col=k%2,row=Math.floor(k/2);card(d,mx+col*(W+6),14+row*(H+6),p)});
+  const n=d.getNumberOfPages();
+  for(let i=1;i<=n;i++){d.setPage(i);d.setFont("helvetica","normal");d.setFontSize(7);d.setTextColor(120,130,145);d.text(SCHOOL+" · hal. "+i+"/"+n,105,288,{align:"center"})}
+  d.save("kartu-peserta-"+(list.length===DATA.length?"semua":list.length+"-peserta")+".pdf");
+}
+render();
+</script></body></html>
